@@ -1,17 +1,17 @@
 import React from 'react';
-import Image from 'next/image'; // Import the Next.js Image component
+import Image from 'next/image'; 
 
 export default function EducationCard({ year, degree, school, gpa, score, description, logo }) {
     return (
         <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
                 <div className="w-14 h-14 flex-shrink-0 bg-slate-50 rounded-lg overflow-hidden border border-slate-100 relative">
-                    {/* Next.js Image component handles the logo */}
+                  
                     {logo ? (
                         <Image 
                             src={logo} 
                             alt={school || "Logo"} 
-                            fill // Makes image fill the container
+                            fill 
                             className="object-contain p-2" 
                         />
                     ) : (

@@ -4,7 +4,7 @@ import Image from 'next/image';
 export default function Hero({ user }) {
   return (
     <section id="home" className="relative h-screen w-full overflow-hidden bg-slate-50 flex items-center">
-      {/* Background Glow */}
+      
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-blue-600/20 blur-[120px] rounded-full z-0" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
@@ -21,13 +21,13 @@ export default function Hero({ user }) {
         </div>
 
         <div className="relative flex justify-center lg:justify-end z-10">
-          {/* PARENT CONTAINER: Must be 'relative' for Next.js Image 'fill' to work */}
+          
           <div className="relative w-full max-w-[500px] aspect-[3/5] rounded-[2rem] overflow-hidden">
             <Image 
-              src="/image/hero.png" // Ensure file is at public/image/hero.png
+              src="/image/hero.png" 
               alt="Hero Profile" 
-              fill                  // Makes image fill the parent div
-              priority              // Loads this image immediately (best for Hero)
+              fill                  
+              priority              
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 500px"
             />

@@ -1,4 +1,4 @@
-'use client'; // Required for useState and click handlers
+'use client'; 
 
 import React, { useState } from 'react';
 import Image from 'next/image';
@@ -9,7 +9,6 @@ export default function ProjectCard({ project }) {
 
     return (
         <>
-            {/* Main Card */}
             <div onClick={() => setIsOpen(true)} className="group cursor-pointer rounded-[2.5rem] bg-white border border-slate-100 overflow-hidden transition-all duration-500 hover:border-blue-500/50 hover:-translate-y-2 shadow-xl">
                 <div className="relative h-64 overflow-hidden">
                     <Image 
@@ -26,10 +25,8 @@ export default function ProjectCard({ project }) {
                 </div>
             </div>
 
-            {/* Project Details Modal */}
             {isOpen && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
-                    {/* Backdrop */}
                     <div className="absolute inset-0 bg-slate-200/40 backdrop-blur-md" onClick={() => setIsOpen(false)} />
 
                     <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-slate-900 border border-white/10 rounded-[2.5rem] shadow-2xl">
@@ -42,7 +39,6 @@ export default function ProjectCard({ project }) {
                         <div className="p-8 sm:p-12">
                             <h2 className="text-4xl font-black text-white mb-6">{project.title}</h2>
                             
-                            {/* Gallery Grid */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
                                 {project.gallery?.map((img, i) => (
                                     <div key={i} className="relative h-64 group cursor-zoom-in overflow-hidden rounded-2xl border border-white/5" onClick={() => setSelectedImage(img)}>
@@ -69,7 +65,6 @@ export default function ProjectCard({ project }) {
                 </div>
             )}
 
-            {/* Fullscreen Image Zoom */}
             {selectedImage && (
                 <div 
                     className="fixed inset-0 z-[200] flex items-center justify-center bg-black/95 transition-all p-4 md:p-12 cursor-zoom-out"

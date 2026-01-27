@@ -1,4 +1,4 @@
-'use client'; // Required for scroll logic and interactive components
+'use client'; 
 
 import React from 'react';
 import { portfolioData } from '@/data/portfolio';
@@ -10,19 +10,16 @@ import SkillBox from '@/components/SkillBox';
 import ProjectCard from '@/components/ProjectCard';
 
 export default function Home() {
-    // Destructure data from our centralized portfolio data file
+
     const { user, skills_categories, socials, education, projects } = portfolioData;
 
     return (
         <div className="antialiased text-slate-900 bg-slate-50">
-            {/* Header stays at the top */}
             <Header />
-
             <main>
-                {/* HERO SECTION */}
+
                 <Hero user={user} />
 
-                {/* ABOUT SECTION */}
                 <section id="about" className="min-h-[70vh] flex items-center justify-center py-24">
                     <div className="max-w-7xl mx-auto px-6">
                         <div className="text-center mb-16">
@@ -40,7 +37,6 @@ export default function Home() {
                     </div>
                 </section>
 
-                {/* EDUCATION & CERTIFICATIONS SECTION */}
                 <section id="education" className="py-24 bg-white/50">
                     <div className="max-w-6xl mx-auto px-4 w-full">
                         <div className="text-center mb-12">
@@ -48,14 +44,12 @@ export default function Home() {
                             <div className="h-1.5 w-20 bg-blue-600 mx-auto mt-4 rounded-full"></div>
                         </div>
 
-                        {/* Degrees Grid */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
                             {education?.filter(item => item.type === 'education').map((edu, index) => (
                                 <EducationCard key={`edu-${index}`} {...edu} />
                             ))}
                         </div>
 
-                        {/* Certifications UI */}
                         <div className="text-center mb-12">
                             <h2 className="text-4xl font-extrabold text-black">Certifications</h2>
                             <div className="h-1.5 w-20 bg-blue-600 mx-auto mt-4 rounded-full"></div>
@@ -94,7 +88,6 @@ export default function Home() {
                     </div>
                 </section>
 
-                {/* SKILLS SECTION */}
                 <section id="skills" className="py-24 bg-slate-50 overflow-hidden">
                     <div className="max-w-7xl mx-auto px-6">
                         <div className="text-center mb-16">
@@ -124,7 +117,7 @@ export default function Home() {
                     </div>
                 </section>
                 
-                {/* PROJECTS SECTION */}
+
                 <section id="projects" className="py-24 bg-white">
                     <div className="max-w-7xl mx-auto px-6">
                         <div className="text-center mb-16">
@@ -132,7 +125,6 @@ export default function Home() {
                             <div className="h-1.5 w-20 bg-blue-600 mx-auto mt-4 rounded-full"></div>
                         </div>
                         
-                        {/* Dynamic Grid: Centered if 1 project, grid if many */}
                         <div className={`${
                             projects?.length === 1 
                             ? 'flex justify-center' 
@@ -148,7 +140,6 @@ export default function Home() {
                 </section>            
             </main>
 
-            {/* FOOTER */}
             <Footer user={user} socials={socials} />
         </div>
     );

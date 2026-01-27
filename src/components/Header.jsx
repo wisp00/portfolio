@@ -1,7 +1,7 @@
-'use client'; // Required for useState and scroll logic
+'use client'; 
 
 import { useState } from 'react';
-import Link from 'next/link'; // Standard Next.js Link for better SEO
+import React from 'next/link'; 
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -13,7 +13,6 @@ export function Header() {
   ];
 
   const scrollToSection = (href) => {
-    // Check if window exists (prevent SSR errors)
     if (typeof window !== 'undefined') {
       const element = document.querySelector(href);
       if (element) {
@@ -38,7 +37,6 @@ export function Header() {
             Portfolio
           </div>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex space-x-8">
             {navItems.map((item) => (
               <button
@@ -51,7 +49,6 @@ export function Header() {
             ))}
           </div>
 
-          {/* Mobile Menu Button */}
           <button className="md:hidden p-2 text-gray-600" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? (
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
@@ -65,7 +62,6 @@ export function Header() {
           </button>
         </div>
 
-        {/* Mobile Navigation Dropdown */}
         {isMenuOpen && (
           <div className="md:hidden bg-white border-t border-gray-100 py-4 space-y-2">
             {navItems.map((item) => (

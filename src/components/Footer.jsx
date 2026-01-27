@@ -1,10 +1,8 @@
-'use client'; // Required because of the scrollToTop function
+'use client'; 
 
 import React from 'react';
 
 export default function Footer({ user, socials }) {
-    // Note: scrollToTop wasn't being called in your JSX, but I kept it 
-    // here in case you want to add a "Back to Top" button later!
     const scrollToTop = () => {
         if (typeof window !== 'undefined') {
             window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -1,4 +1,3 @@
-// src/data/portfolio.js
 export const portfolioData = {
     user: {
         name: 'Satria Hidayat',
