@@ -1,91 +1,183 @@
-'use client'; 
+    'use client';
 
-import React, { useState } from 'react';
-import Image from 'next/image';
+    import React, { useState } from 'react';
+    import Image from 'next/image';
 
-export default function ProjectCard({ project }) {
-    const [isOpen, setIsOpen] = useState(false);
-    const [selectedImage, setSelectedImage] = useState(null);
+    export default function ProjectCard({ project }) {
+        const [isOpen, setIsOpen] = useState(false);
+        const [selectedImage, setSelectedImage] = useState(null);
+        const galleryCount = project?.gallery?.length ?? 0;
+        const stats = project?.stats || [
+            { value: galleryCount, label: 'images' },
+            { value: project?.stack?.length || '05', label: 'Tools' },
+            { value: project?.year},
+        ];
 
-    return (
-        <>
-            <div onClick={() => setIsOpen(true)} className="group cursor-pointer rounded-[2.5rem] bg-white border border-slate-100 overflow-hidden transition-all duration-500 hover:border-blue-500/50 hover:-translate-y-2 shadow-xl">
-                <div className="relative h-64 overflow-hidden">
-                    <Image 
-                        src={project.image} 
-                        alt={project.title}
-                        fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-110" 
-                    />
-                    <div className="absolute inset-0 bg-slate-900/20 group-hover:bg-slate-900/10 transition-colors" />
-                </div>
-                <div className="p-8">
-                    <h3 className="text-2xl font-bold text-black mb-2">{project.title}</h3>
-                    <p className="text-slate-600 line-clamp-2 text-sm">{project.description}</p>
-                </div>
-            </div>
+        return (
+            <>
+                <div className="card-container">
+                    <article
+                        onClick={() => setIsOpen(true)}
+                        className="comic-card w-full max-w-none h-full cursor-pointer justify-between font-sans"
+                    >\
+                        <div className="card-image-container relative !h-52 w-full mb-4">
+                            {project?.image && (
+                                <Image
+                                    src={project.image}
+                                    alt={project.title}
+                                    fill
+                                    className="object-cover transition-transform duration-500"
+                                    sizes="(max-width: 768px) 100vw, 400px"
+                                />
+                            )}
+                            {/* <span className="absolute top-3 right-3 font-mono text-[11px] font-bold uppercase tracking-wider text-[#fefae8] bg-[#d92b2b] px-2 py-0.5 border-2 border-[#212121]">
+                                ● {project?.status || 'Project'}
+                            </span> */}
+                        </div>
+\
+                        <div className="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div className="inline-block font-mono text-xs font-bold uppercase tracking-widest text-[#212121] bg-contrast border border-[#212121] px-2 py-0.5 mb-2">
+                                    {project?.handle || project?.category || 'Project'}
+                                </div>
 
-            {isOpen && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
-                    <div className="absolute inset-0 bg-slate-200/40 backdrop-blur-md" onClick={() => setIsOpen(false)} />
+                                <h3 className="font-extrabold uppercase tracking-tighter leading-[0.95] text-2xl sm:text-3xl text-[#212121] mb-3">
+                                    {project?.title}
+                                </h3>
 
-                    <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-slate-900 border border-white/10 rounded-[2.5rem] shadow-2xl">
-                        <button onClick={() => setIsOpen(false)} className="absolute top-6 right-6 z-10 p-2 bg-white/10 hover:bg-white/20 rounded-full text-white">
-                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                        </button>
-
-                        <div className="p-8 sm:p-12">
-                            <h2 className="text-4xl font-black text-white mb-6">{project.title}</h2>
-                            
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-                                {project.gallery?.map((img, i) => (
-                                    <div key={i} className="relative h-64 group cursor-zoom-in overflow-hidden rounded-2xl border border-white/5" onClick={() => setSelectedImage(img)}>
-                                        <Image 
-                                            src={img} 
-                                            alt={`${project.title} gallery ${i}`}
-                                            fill
-                                            className="object-cover transition-transform group-hover:scale-105" 
-                                        />
-                                        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                            <span className="text-white text-xs font-bold bg-black/40 px-3 py-1 rounded-full uppercase tracking-widest">Click to Expand</span>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <div className="prose prose-invert max-w-none">
-                                <p className="text-slate-300 text-lg leading-relaxed whitespace-pre-line">
-                                    {project.long_description || project.description}
+                                <p className="text-justify hyphens-auto text-sm leading-relaxed text-[#212121]/85 font-medium">
+                                    {project?.description}
                                 </p>
+                            </div>
+\
+                            <button
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setIsOpen(true);
+                                }}
+                                className="action-button w-full py-2.5 px-4 font-poppins bg-#ffd900 font-extrabold uppercase tracking-wider text-xs text-[#212121] hover:text-[#fefae8]"
+                            >
+                                + More
+                            </button>
+                            {/* {project?.link && (
+                                <a
+                                    href={project.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    aria-label={`Open ${project.title} link`}
+                                    className="action-button py-2.5 px-3.5 font-mono font-bold uppercase tracking-wider text-xs text-[#212121] hover:text-[#fefae8] inline-flex items-center gap-1.5"
+                                >
+                                    <span>Link</span>
+                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5h5v5M10 14L19 5M19 13v6H5V5h6" />
+                                    </svg>
+                                </a>
+                                )} */}
+                        </div>
+                    </article>
+                </div>
+\
+                {isOpen && (
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+                        <div
+                            className="absolute inset-0 bg-[#050505]/80 backdrop-blur-md"
+                            onClick={() => setIsOpen(false)}
+                        />
+
+                        <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#fefae8] border-[3px] border-[#212121] rounded-lg text-[#212121] shadow-[10px_10px_0_#212121] font-poppins">
+                            <button
+                                type="button"
+                                onClick={() => setIsOpen(false)}
+                                aria-label="Close modal"
+                                className="action-button absolute top-6 right-6 z-10 text-[#212121] hover:text-[#fefae8]"
+                            >
+                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+
+                            <div className="p-8 sm:p-12">
+                                <div className="inline-block font-mono text-xs font-bold uppercase tracking-widest text-[#212121] bg-[#F5A89A] border-2 border-[#212121] px-2.5 py-1 mb-3">
+                                    {project?.category || 'PROJECT DETAILS'}
+                                </div>
+                                <h2 className="font-extrabold uppercase tracking-tighter text-3xl sm:text-4xl text-[#212121] mb-6">
+                                    {project?.title}
+                                </h2>
+
+                                {project?.gallery?.length > 0 && (
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+                                        {project.gallery.map((img, i) => (
+                                            <div
+                                                key={i}
+                                                className="relative h-64 group cursor-zoom-in overflow-hidden rounded-md border-2 border-[#212121] shadow-[4px_4px_0_#212121] bg-[#2b80d9]"
+                                                onClick={() => setSelectedImage(img)}
+                                            >
+                                                <Image
+                                                    src={img}
+                                                    alt={`${project.title} gallery ${i + 1}`}
+                                                    fill
+                                                    className="object-cover transition-transform group-hover:scale-105"
+                                                    sizes="(max-width: 768px) 100vw, 420px"
+                                                />
+                                                <div className="absolute inset-0 bg-[#212121]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                                    <span className="text-[#212121] text-xs font-extrabold bg-[#F5A89A] px-3 py-1 uppercase tracking-widest border-2 border-[#212121] shadow-[2px_2px_0_#212121]">
+                                                        Click to Expand
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+
+                                <div className="bg-white border-2 border-[#212121] rounded-md p-6 shadow-[4px_4px_0_#212121]">
+                                    <p className="text-justify hyphens-auto text-[#212121] text-base sm:text-lg leading-relaxed whitespace-pre-line font-medium">
+                                        {project?.long_description || project?.description}
+                                    </p>
+                                </div>
+                                {project?.tech?.length > 0 && (
+                                <div className="flex flex-wrap gap-2 mt-6">
+                                    {project.tech.map((item, idx) => (
+                                        <span
+                                            key={idx}
+                                            className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wide text-[#212121] bg-white border-2 border-[#212121] px-2.5 py-1 shadow-[2px_2px_0_#212121]"
+                                        >
+                                            {item}
+                                        </span>
+                                    ))}
+                                </div>
+                                )}
                             </div>
                         </div>
                     </div>
-                </div>
-            )}
+                )}\
+                {selectedImage && (
+                    <div
+                        className="fixed inset-0 z-[200] flex items-center justify-center bg-[#050505]/95 transition-all p-4 md:p-12 cursor-zoom-out"
+                        onClick={() => setSelectedImage(null)}
+                    >
+                        <button
+                            type="button"
+                            aria-label="Close image preview"
+                            className="action-button fixed top-8 right-8 z-10 text-[#212121] hover:text-[#fefae8]"
+                        >
+                            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
 
-            {selectedImage && (
-                <div 
-                    className="fixed inset-0 z-[200] flex items-center justify-center bg-black/95 transition-all p-4 md:p-12 cursor-zoom-out"
-                    onClick={() => setSelectedImage(null)}
-                >
-                    <button className="absolute top-10 right-10 text-white/50 hover:text-white">
-                        <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-
-                    <div className="relative w-full h-full">
-                        <Image 
-                            src={selectedImage} 
-                            alt="Zoomed" 
-                            fill
-                            className="object-contain animate-in zoom-in-95 duration-300" 
-                        />
+                        <div className="relative w-full h-full">
+                            <Image
+                                src={selectedImage}
+                                alt="Zoomed preview"
+                                fill
+                                className="object-contain"
+                                sizes="100vw"
+                            />
+                        </div>
                     </div>
-                </div>
-            )}
-        </>
-    );
-}
+                )}
+            </>
+        );
+    }

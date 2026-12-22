@@ -1,10 +1,9 @@
-'use client'; 
+'use client';
 
 import { useState } from 'react';
-import React from 'next/link'; 
 
 export function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const navItems = [
     { label: 'Home', href: '#home' },
@@ -22,59 +21,55 @@ export function Header() {
 
         window.scrollTo({
           top: offsetPosition,
-          behavior: 'smooth'
+          behavior: 'smooth',
         });
       }
     }
-    setIsMenuOpen(false);
+    setIsExpanded(false);
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-slate-50 shadow-sm z-50">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="text-xl font-bold text-gray-900 uppercase tracking-widest">
-            Portfolio
-          </div>
+    <header className="fixed top-5 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+      <nav
+        className={`pointer-events-auto flex items-center bg-[#fefae8] border-2 border-[#212121] shadow-[4px_4px_0_#212121] rounded-full h-14 px-2 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isExpanded ? 'max-w-[420px] px-3' : 'max-w-[56px]'
+        }`}
+      >
+        {/* Center / Left Trigger Logo or Symbol */}
+        <button
+          type="button"
+          onClick={() => setIsExpanded(!isExpanded)}
+          aria-label={isExpanded ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={isExpanded}
+          className="shrink-0 w-10 h-10 rounded-full bg-[#ffd900] border-2 border-[#212121] flex items-center justify-center font-mono font-black text-sm text-[#212121] transition-transform duration-300 hover:scale-105 cursor-pointer"
+        >
+          <span
+            className={`transition-transform duration-300 ${
+              isExpanded ? 'rotate-90' : 'rotate-0'
+            }`}
+          >
+            {isExpanded ? '✕' : '>'}
+          </span>
+        </button>
 
-          <div className="hidden md:flex space-x-8">
-            {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className="text-sm font-medium text-gray-600 hover:text-black transition-colors"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          <button className="md:hidden p-2 text-gray-600" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? (
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-              </svg>
-            )}
-          </button>
+        <div
+          className={`flex items-center gap-1 sm:gap-2 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isExpanded
+              ? 'opacity-100 translate-x-0 ml-3 pr-2'
+              : 'opacity-0 -translate-x-4 ml-0 w-0 pointer-events-none'
+          }`}
+        >
+          {navItems.map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => scrollToSection(item.href)}
+              className="whitespace-nowrap px-3 py-1.5 rounded-full font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-[#212121] hover:bg-[#212121] hover:text-[#fefae8] transition-colors cursor-pointer"
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
-
-        {isMenuOpen && (
-          <div className="md:hidden bg-white border-t border-gray-100 py-4 space-y-2">
-            {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className="block w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-        )}
       </nav>
     </header>
   );
