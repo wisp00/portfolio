@@ -10,7 +10,6 @@ export default function FooterReveal({ children, footer }) {
         const update = () => {
             const wrapper = wrapperRef.current;
             if (!wrapper) return;
-            // offsetHeight ignores the scale, so the threshold stays stable
             setTight(window.scrollY + window.innerHeight > wrapper.offsetHeight + 1);
         };
 
@@ -24,7 +23,6 @@ export default function FooterReveal({ children, footer }) {
         };
     }, []);
 
-    // Click the shrunken page to snap back to it
     const handleClick = (e) => {
         if (!tight || e.detail === 0) return; // let keyboard activation through
         e.preventDefault();
@@ -40,7 +38,6 @@ export default function FooterReveal({ children, footer }) {
 
     return (
         <>
-            {/* No transform classes unless tight: they would break the GSAP pin */}
             <div
                 ref={wrapperRef}
                 onClickCapture={handleClick}
@@ -51,7 +48,6 @@ export default function FooterReveal({ children, footer }) {
                 {children}
             </div>
 
-            {/* Stays behind the page and is uncovered as you reach the end */}
             <div className="sticky bottom-0 z-0">{footer}</div>
 
             {!tight && (

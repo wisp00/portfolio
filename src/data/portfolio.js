@@ -93,9 +93,9 @@ export const portfolioData = {
         {
             title: 'Inventory Demand Analysis & Forecasting System',
             description:
-            'Wholesale inventory forecasting app using Linear Regression and ARIMA on 5 years of sales data (~84% accuracy across ~1,440 items).',
+            'Wholesale inventory forecasting app using Linear Regression and ARIMA on nearly 5 years of sales data (~84% MAPE-based accuracy across ~1,440 items).',
             long_description:
-            'Built demand analysis and forecasting models for wholesale inventory management using five years of historical sales records with Linear Regression and ARIMA.\n\nImplemented in Python with the Flask framework and MySQL, completing the system with an average accuracy of approximately 84% across around 1,440 item variants.',
+            'Developed a web-based system for Toko Jaya Abadi that analyzes wholesale sales history and predicts the quantity of each item expected to sell per month, to support stock planning. The system takes transaction history exported as XLS files, covering November 2019 to August 2024, then cleans and prepares the data before training forecasting models on it.\n\nApplied Linear Regression and ARIMA to analyze sales trends and forecast demand, using Mean Absolute Percentage Error (MAPE) to evaluate each item. Built the application with Python (Flask) and MySQL, integrating data import, cleaning, model training and forecasting into one workflow. The system covers around 1,440 item variants, with an average forecasting accuracy of approximately 84%.',
             image: '/image/pResult.png',
             gallery: [
                 '/image/pLogin.png',
@@ -161,32 +161,46 @@ export const portfolioData = {
             link: 'https://github.com/wisp00'
         },
         {
-            title: 'Graphic Design',
-            description: 'Graphic Design project that I made .',
-            long_description: "This project develops a grocery store stock demand prediction system using linear regression and ARIMA...",
+            title: 'Graphic Designs',
+            description: 'A curated collection of graphic design, branding, and print collateral projects created for commercial clients.',
+            long_description: 
+                'A collection of commercial graphic design and branding projects covering print media, visual identity, and marketing collateral\n\n' +
+                '1. Promotional Banner Design (Federal Oil Jambi):\n' + 
+                'Designed a set of large-format promotional banners for a marketing campaign, consisting of one main campaign banner and one dedicated event banner\n' + 
+                '2. Business Card Design (Miftah Group):\n' + 
+                'Designed a professional business card for a wholesale clothing store in Makassar, styled with a cohesive color palette aligned directly with the companys existing logo.',
             image: '/image/gd-2.jpg',
             gallery: [
                 '/image/gd-1.jpg',
                 '/image/gd-2.jpg',
                 '/image/gd-3.jpg',
+                '/image/bcc.jpg',
+                '/image/bcs.jpg',
+
             ],
             year: 2026,
-            tech: ['Adobe Illustrator', 'Affinity', 'Photoshop', ],
-            link: 'https://github.com/wisp00/inventoryforecast'
+            tech: ['Adobe Illustrator', 'Affinity', 'Photoshop', 'Figma'],
         },
         {
             title: 'Art & Design',
-            description: 'Art and Design Work.',
-            long_description: "This project develops a grocery store stock demand prediction system using linear regression and ARIMA...",
-            image: '/image/RUBIKA.png',
+            description:
+                'Memorable art and design workshops I joined during my IISMA exchange program at RUBIKA, Valenciennes.',
+            long_description:
+                'While these workshops are not part of a formal art and design portfolio, I included them because they were two of the most memorable and fun experiences from my exchange program at RUBIKA in Valenciennes, France.\n\n' +
+                '• Workshop Volume\n' +
+                'The first was Workshop Volume, where we were split into groups and challenged to turn a real painting into a 3D mockup using recycled materials like cardboard and scrap fabric. My group picked Jean-Honoré Fragonard\'s "L\'Élève intéressante" (The Interesting Student). While my four teammates focused on sculpting the figures, I built the diorama box and its base, crafted and painted several props, and color-matched the backdrop to the original painting.\n\n' +
+                '• Workshop Universe\n' +
+                'The second was Workshop Universe, where each group took a novel from a shared pool and illustrated selected chapters from it. Our group worked on "Les Temps ultramodernes" by Laurent Genefort, a story where the 1895 discovery of an anti-gravity metal called cavorite pushes humanity into a retro-futuristic 1920s full of flying cities, Mars colonies, and a dimension tethered by the Eiffel Tower. Before drawing anything, we studied the novel, put together moodboards, aligned our art styles, and locked in a color palette for the whole project. My task was to work on the props, the 1920s-style illustration of Marcel\'s house, and vehicles, which you can see on pages 10, 11, and 15.',
+            image: '/image/universe2.jpg',
             gallery: [
-                '/image/pLogin.png',
-                '/image/pUpload.png',
-                '/image/pResult.png',
-                '/image/pDatabase.png',
+                '/image/universe2.jpg',
+            ],
+            pdf: [
+                '/doc/volume.pdf',
+                '/doc/workshop1.pdf',
             ],
             year: 2026,
-            tech: ['Laravel', 'PHP', 'MySQL', 'Blade', 'HTML' ],
+            // tech: ['Laravel', 'PHP', 'MySQL', 'Blade', 'HTML' ],
             link: 'https://github.com/wisp00/inventoryforecast'
         },
     ]

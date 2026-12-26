@@ -58,7 +58,7 @@ export default function Home() {
 
     return (
         <div ref={pageRef} className="min-h-screen antialiased bg-secondary text-white">
-            <Header user={user} socials={socials} />
+            {/* <Header user={user} socials={socials} /> */}
             <FooterReveal footer={<Footer user={user} socials={socials} />}>
                 <main>
                     <Mainhero

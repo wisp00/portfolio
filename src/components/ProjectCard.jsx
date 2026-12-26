@@ -1,6 +1,7 @@
-    'use client';
+'use client';
 
-    import React, { useState } from 'react';
+    import React, { useEffect, useState } from 'react';
+    import { createPortal } from 'react-dom';
     import Image from 'next/image';
 
     export default function ProjectCard({ project }) {
@@ -13,13 +14,34 @@
             { value: project?.year},
         ];
 
+        // Accepts pdf: '/a.pdf' or pdf: ['/a.pdf', '/b.pdf']
+        const pdfs = [project?.pdf].flat().filter(Boolean);
+
+        // Lock page scroll while the card is expanded
+        useEffect(() => {
+            if (!isOpen) return;
+
+            const html = document.documentElement;
+            const previousOverflow = html.style.overflow;
+            const previousPadding = html.style.paddingRight;
+            const scrollbarWidth = window.innerWidth - html.clientWidth;
+
+            html.style.overflow = 'hidden';
+            html.style.paddingRight = `${scrollbarWidth}px`; // avoids a sideways jump
+
+            return () => {
+                html.style.overflow = previousOverflow;
+                html.style.paddingRight = previousPadding;
+            };
+        }, [isOpen]);
+
         return (
             <>
                 <div className="card-container">
                     <article
                         onClick={() => setIsOpen(true)}
                         className="comic-card w-full max-w-none h-full cursor-pointer justify-between font-sans"
-                    >\
+                    >
                         <div className="card-image-container relative !h-52 w-full mb-4">
                             {project?.image && (
                                 <Image
@@ -34,7 +56,7 @@
                                 ● {project?.status || 'Project'}
                             </span> */}
                         </div>
-\
+
                         <div className="flex-1 flex flex-col justify-between">
                             <div>
                                 <div className="inline-block font-mono text-xs font-bold uppercase tracking-widest text-[#212121] bg-contrast border border-[#212121] px-2 py-0.5 mb-2">
@@ -45,18 +67,18 @@
                                     {project?.title}
                                 </h3>
 
-                                <p className="text-justify hyphens-auto text-sm leading-relaxed text-[#212121]/85 font-medium">
+                                <p className="mt-2 text-justify hyphens-auto text-m leading-relaxed text-[#212121]/85 font-medium">
                                     {project?.description}
                                 </p>
                             </div>
-\
+
                             <button
                                 type="button"
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     setIsOpen(true);
                                 }}
-                                className="action-button w-full py-2.5 px-4 font-poppins bg-#ffd900 font-extrabold uppercase tracking-wider text-xs text-[#212121] hover:text-[#fefae8]"
+                                className="action-button mt-6 w-full py-2.5 px-4 font-poppins bg-#ffd900 font-extrabold uppercase tracking-wider text-xs text-[#212121] hover:text-[#fefae8]"
                             >
                                 + More
                             </button>
@@ -78,15 +100,15 @@
                         </div>
                     </article>
                 </div>
-\
-                {isOpen && (
+
+                {isOpen && createPortal(
                     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
                         <div
                             className="absolute inset-0 bg-[#050505]/80 backdrop-blur-md"
                             onClick={() => setIsOpen(false)}
                         />
 
-                        <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#fefae8] border-[3px] border-[#212121] rounded-lg text-[#212121] shadow-[10px_10px_0_#212121] font-poppins">
+                        <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto overscroll-contain bg-[#fefae8] border-[3px] border-[#212121] rounded-lg text-[#212121] shadow-[10px_10px_0_#212121] font-poppins">
                             <button
                                 type="button"
                                 onClick={() => setIsOpen(false)}
@@ -130,7 +152,23 @@
                                         ))}
                                     </div>
                                 )}
-
+                                {pdfs.map((pdf, i) => (
+                                    <div key={pdf} className="mb-6">
+                                        <iframe
+                                            src={pdf}
+                                            title={`${project.title} PDF ${i + 1}`}
+                                            className="hidden md:block w-full h-[70vh] bg-white border-2 border-[#212121] rounded-md shadow-[4px_4px_0_#212121]"
+                                        />
+                                        <a
+                                            href={pdf}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-block mt-3 text-xs font-extrabold uppercase tracking-widest bg-[#F5A89A] text-[#212121] border-2 border-[#212121] px-3 py-2 shadow-[2px_2px_0_#212121]"
+                                        >
+                                            Open PDF {pdfs.length > 1 ? i + 1 : ''} in new tab
+                                        </a>
+                                    </div>
+                                ))}
                                 <div className="bg-white border-2 border-[#212121] rounded-md p-6 shadow-[4px_4px_0_#212121]">
                                     <p className="text-justify hyphens-auto text-[#212121] text-base sm:text-lg leading-relaxed whitespace-pre-line font-medium">
                                         {project?.long_description || project?.description}
@@ -150,9 +188,10 @@
                                 )}
                             </div>
                         </div>
-                    </div>
-                )}\
-                {selectedImage && (
+                    </div>,
+                    document.body
+                )}
+                {selectedImage && createPortal(
                     <div
                         className="fixed inset-0 z-[200] flex items-center justify-center bg-[#050505]/95 transition-all p-4 md:p-12 cursor-zoom-out"
                         onClick={() => setSelectedImage(null)}
@@ -176,7 +215,8 @@
                                 sizes="100vw"
                             />
                         </div>
-                    </div>
+                    </div>,
+                    document.body
                 )}
             </>
         );
